@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Family Christmas quiz 2</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#a5142b;--deep:#760c1e;--gold:#ffcf5c;--ink:#2b0a11;--paper:#fff;--green:#0f6b45}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px}html.big{font-size:21px}
+body{margin:0;min-height:100vh;background:var(--red);color:#fff;font:1rem/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:2.7rem}h2{font-size:1.7rem}p{margin:.6rem 0}
+main{max-width:620px;margin:auto;padding:14px 18px 48px}
+button,input{font:inherit;min-height:52px;border-radius:14px;border:0;width:100%;padding:12px 16px}
+button{cursor:pointer;font-weight:800;background:var(--gold);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button.quiet{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff88}
+input{background:#fff;color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:700}
+.top button{width:auto;min-height:44px;padding:6px 14px;font-size:.9rem}
+.art{display:block;width:calc(100% + 36px);margin:0 -18px 18px}
+.stack{display:grid;gap:12px;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:18px}
+.opt{background:#fff;text-align:left;display:flex;gap:12px;align-items:center;font-weight:700}
+.opt b{flex:none;width:2rem;height:2rem;border-radius:50%;background:#f7dfe3;display:grid;place-items:center}
+.opt[aria-pressed=true]{background:var(--gold)}.opt[aria-pressed=true] b{background:var(--ink);color:#fff}
+.bar{height:10px;border-radius:9px;background:var(--deep);overflow:hidden;margin:8px 0 22px}.bar i{display:block;height:100%;background:var(--gold)}
+.joker{display:flex;gap:12px;align-items:center;background:var(--deep);border-radius:14px;padding:14px;margin-top:18px}
+.joker input{width:28px;min-height:28px;height:28px;flex:none;accent-color:var(--gold)}
+.num{font-size:5.4rem;color:var(--gold)}
+ol{list-style:none;padding:0;margin:20px 0}
+li{background:#fff;color:var(--ink);padding:14px 16px;border-radius:14px;margin-bottom:10px}
+li p{margin:.25rem 0}li .ok{color:var(--green);font-weight:800}li .no{color:var(--red);font-weight:800}
+.score{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff44}
+.board{background:var(--deep);border-radius:14px;padding:6px 16px;margin:18px 0}
+.board div{display:grid;grid-template-columns:2rem 1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff33}
+.board div:last-child{border:0}.board .me{color:var(--gold)}.board b:last-child{font-size:1.5rem;min-width:2.2rem;text-align:right}
+.board small{font-size:.85rem}.board .who{grid-template-columns:1fr auto auto}
+.board button{width:auto;min-height:44px;padding:4px 12px;font-size:.85rem}
+.warn{background:var(--gold);color:var(--ink);padding:10px 14px;border-radius:14px;font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"><h1>Family Christmas quiz 2</h1><p>Loading the questions…</p></main>
+<script>
+{
+// In every question the first option is the correct one; options are shuffled the same way on every phone.
+const TF=1;
+const R=[
+["More Christmas","A second helping, like the turkey",[
+["Which of these is not one of the reindeer in the original 1823 poem?", ["Rudolph", "Comet", "Vixen", "Cupid"], "He was created in 1939 for a Chicago department store."],
+["Which London confectioner invented the Christmas cracker?", ["Tom Smith", "John Cadbury", "Joseph Terry", "Joseph Fry"], "He came up with the idea in the 1840s."],
+["Boxing Day is the feast day of which saint?", ["St Stephen", "St Nicholas", "St Andrew", "St George"], "It is the day when Good King Wenceslas looked out."],
+["What is frankincense?", ["Dried tree resin", "Crushed petals", "Ground root", "A soft mineral"], "It comes from Boswellia trees. Myrrh is a tree resin too."],
+["Who sang Walking in the Air in the 1982 film of The Snowman?", ["Peter Auty", "Aled Jones", "Cliff Richard", "Paul Miles-Kingston"], "Aled Jones had the hit single three years later."],
+["Christmas Island, the Australian territory, lies in which ocean?", ["Indian", "Pacific", "Atlantic", "Southern"], "It was named on Christmas Day 1643 and is famous for its red crabs."]]],
+["Famous firsts","Somebody had to do it",[
+["Who was the first woman to fly solo from England to Australia, in 1930?", ["Amy Johnson", "Amelia Earhart", "Beryl Markham", "Jean Batten"], "She flew a Gipsy Moth named Jason."],
+["Who was first to run a mile in under four minutes, in 1954?", ["Roger Bannister", "Chris Chataway", "Chris Brasher", "Sebastian Coe"], "He did it in Oxford in 3 minutes 59.4 seconds. Chataway and Brasher set the pace."],
+["What was the world's first adhesive postage stamp?", ["Penny Black", "Penny Red", "Penny Lilac", "Cape Triangular"], "It was introduced in Britain in May 1840."],
+["Who was the first woman in space?", ["Valentina Tereshkova", "Sally Ride", "Svetlana Savitskaya", "Helen Sharman"], "She orbited the Earth 48 times in 1963."],
+["What did the first ever text message say, in 1992?", ["Merry Christmas", "Hello", "Testing, testing", "Can you hear me?"], "It was sent on 3 December 1992 by a British engineer, Neil Papworth."],
+["In which year did the first iPhone go on sale?", ["2007", "2005", "2009", "2010"], "It reached American shops in June and Britain in November."]]],
+["The animal kingdom","Feathers, fur and tentacles",[
+["What is a group of crows called?", ["A murder", "A parliament", "A gaggle", "A pride"], "A parliament is for owls or rooks."],
+["How many hearts does an octopus have?", ["Three", "One", "Two", "Eight"], "Two serve the gills and one serves the rest of the body."],
+["What is a male swan called?", ["A cob", "A pen", "A drake", "A gander"], "The female is the pen, and the young are cygnets."],
+["What is a badger's home called?", ["A sett", "A holt", "A drey", "A form"], "Otters have holts, squirrels have dreys and hares have forms."],
+["Which animal has fingerprints remarkably like a human's?", ["Koala", "Raccoon", "Otter", "Sloth"], "They are hard to tell apart even under a microscope."],
+["In winter, a reindeer's eyes change from gold to which colour?", ["Blue", "Green", "Red", "Silver"], "It helps them to see in the dark Arctic months."]]],
+["Around Britain","Closer to home this time",[
+["What is the highest mountain in Wales?", ["Yr Wyddfa (Snowdon)", "Pen y Fan", "Cadair Idris", "Tryfan"], "It stands 1,085 metres high."],
+["In which county is Stonehenge?", ["Wiltshire", "Somerset", "Dorset", "Hampshire"], "It stands on Salisbury Plain."],
+["Where does the Angel of the North stand?", ["Gateshead", "Sunderland", "Durham", "Middlesbrough"], "Antony Gormley's sculpture was completed in 1998."],
+["Which is the smallest city in the UK by population?", ["St Davids", "Wells", "Ripon", "Truro"], "This Pembrokeshire city has fewer than 2,000 people."],
+["Which London Underground line is yellow on the map?", ["Circle", "District", "Central", "Jubilee"], "District is green, Central is red and Jubilee is grey."],
+["What is Scotland's national animal?", ["Unicorn", "Red deer", "Wildcat", "Golden eagle"], "It has been a Scottish royal symbol for centuries."]]],
+["More music","Turn it up for the back row",[
+["The Beatles gave their last public performance on a roof in which London street?", ["Savile Row", "Abbey Road", "Carnaby Street", "Oxford Street"], "It was in January 1969, on top of their Apple offices."],
+["What do the titles of Adele's albums refer to?", ["Her age", "Her house numbers", "The number of takes", "Her lucky numbers"], "They mark how old she was in the period each album is about."],
+["How many strings does a standard violin have?", ["Four", "Three", "Five", "Six"], "They are tuned to G, D, A and E."],
+["Who composed Messiah?", ["Handel", "Bach", "Haydn", "Purcell"], "It was first performed in Dublin in 1742."],
+["Where was Freddie Mercury born?", ["Zanzibar", "Mumbai", "Gibraltar", "Nairobi"], "He was born Farrokh Bulsara in 1946."],
+["Who sang Fairytale of New York with The Pogues?", ["Kirsty MacColl", "Sinéad O'Connor", "Annie Lennox", "Alison Moyet"], "It reached number two at Christmas 1987."]]],
+["Books and stories","For readers, and people who saw the film",[
+["Captain Hastings is the friend of which detective?", ["Hercule Poirot", "Miss Marple", "Sherlock Holmes", "Lord Peter Wimsey"], "They first appeared together in The Mysterious Affair at Styles."],
+["Which country does Paddington Bear come from?", ["Peru", "Brazil", "Chile", "Mexico"], "Darkest Peru, to be precise."],
+["Which platform does the Hogwarts Express leave from?", ["Nine and three quarters", "Seven and a half", "Eight and three quarters", "Ten and a quarter"], "King's Cross station now has a sign for it."],
+["What does the White Witch give Edmund to eat in Narnia?", ["Turkish delight", "Toffee", "Marzipan", "Gingerbread"], "Sweets were still rationed when the book came out in 1950."],
+["Who wrote Frankenstein?", ["Mary Shelley", "Bram Stoker", "Emily Brontë", "Edgar Allan Poe"], "She began it aged 18, during a wet summer by Lake Geneva."],
+["Where does Winnie-the-Pooh live?", ["Hundred Acre Wood", "The Wild Wood", "The Deep Dark Wood", "Sherwood Forest"], "It was inspired by Ashdown Forest in East Sussex."]]],
+["True or false again","Trust nobody's confident face",[
+["Babies are born with more bones than adults have.", ["True", "False"], "True. Many of them fuse together as we grow, leaving 206.",TF],
+["The dot above a letter i is called a tittle.", ["True", "False"], "True. The dot above a j is one too.",TF],
+["Vikings wore horned helmets in battle.", ["False", "True"], "False. The image was made popular by 19th century opera costumes.",TF],
+["Sharks have been around for longer than trees.", ["True", "False"], "True. Sharks go back more than 400 million years, trees a little under.",TF],
+["Bulls charge because the colour red makes them angry.", ["False", "True"], "False. They cannot see red well. It is the movement of the cape.",TF],
+["Lightning never strikes the same place twice.", ["False", "True"], "False. The Empire State Building is hit about 20 times a year.",TF]]],
+["The generation gap returns","Honours even, or time for revenge",[
+["If someone young says “no cap”, what do they mean?", ["I am not lying", "I am broke", "I am not hungry", "I forgot my hat"], "To cap is to lie or exaggerate."],
+["What was a charabanc?", ["An early open coach", "A dance hall", "A large hat", "A folding sofa"], "They were popular for works outings and days at the seaside."],
+["If someone gives you “the ick”, what has happened?", ["You have gone off them", "You have caught their cold", "You owe them money", "You are jealous of them"], "It is usually sudden, and often over something tiny."],
+["What did a knocker-up do for a living?", ["Woke people for work", "Repaired front doors", "Delivered coal", "Lit the street lamps"], "They tapped on bedroom windows with a long pole."],
+["If someone is called the GOAT, what does it stand for?", ["Greatest of all time", "Good on any team", "Gone over all this", "Going out all together"], "A great compliment, whatever it sounds like."],
+["How many shillings were there in a guinea?", ["21", "20", "24", "25"], "That is one pound and one shilling. Racehorses are still sold in guineas."]]]
+];
+const ROOM=(new URLSearchParams(location.search).get("room")||"two").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,20)||"two";
+const N=R.length,Q=6,KEY="xmas-live-"+ROOM,L="ABCD",app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Fixed-seed shuffle: same order everywhere.
+let seed=26122026;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+const O=R.map(r=>r[2].map(q=>{if(q[3])return ["True","False"];const a=[...q[1]];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}));
+const fresh=()=>({view:"start",name:"",r:0,q:0,a:{},joker:-1,big:false,tie:"",v:1});
+let S=fresh(),armed="";
+let P=[],dirty=false,offline=false,clash=false,timer=0,busy=false;
+const me=n=>n.toLowerCase()===S.name.toLowerCase();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const api=async body=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch("/api/game"+(body?"":"?room="+ROOM),body?{method:"POST",signal:c.signal,headers:{"content-type":"application/json"},body:JSON.stringify({room:ROOM,...body})}:{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const done=()=>S.view==="end"?N:S.r+(S.view==="wait"||S.view==="result"?1:0);
+const mine=()=>({done:done(),pts:R.map((x,i)=>i<done()?pts(i):0),tie:S.tieDone?Number(S.tie):null});
+const raw=r=>R[r][2].filter((q,i)=>S.a[r+"-"+i]===q[1][0]).length;
+const pts=r=>raw(r)*(S.joker===r?2:1);
+const total=n=>{let t=0;for(let i=0;i<n;i++)t+=pts(i);return t};
+const top=t=>`<div class="top"><span>${t}</span><button class="quiet" data-do="big">${S.big?"Smaller text":"Bigger text"}</button></div>`;
+const cracker=`<svg class="art" viewBox="0 0 400 230" role="img" aria-label="A Christmas cracker with a paper crown">
+<rect width="400" height="230" fill="#760c1e"/><g fill="#a5142b"><circle cx="40" cy="40" r="26"/><circle cx="350" cy="190" r="34"/><circle cx="330" cy="34" r="16"/><circle cx="70" cy="200" r="18"/></g>
+<path d="M135 96 L128 34 L156 62 L178 22 L200 58 L222 22 L244 62 L272 34 L265 96Z" fill="#ffcf5c"/><path d="M200 58 L222 22 L244 62 L272 34 L265 96 H200Z" fill="#f0b233"/>
+<g transform="rotate(-6 200 140)"><ellipse cx="200" cy="190" rx="150" ry="9" fill="#5a0816"/>
+<path d="M112 128 L40 96 L52 112 L36 122 L52 136 L34 148 L52 160 L40 180 L112 152Z" fill="#17905f"/><path d="M288 128 L360 96 L348 112 L364 122 L348 136 L366 148 L348 160 L360 180 L288 152Z" fill="#0f6b45"/>
+<rect x="110" y="98" width="180" height="84" rx="14" fill="#17905f"/><path d="M110 146H290V168a14 14 0 0 1-14 14H124a14 14 0 0 1-14-14Z" fill="#0f6b45"/>
+<rect x="122" y="98" width="12" height="84" fill="#ffcf5c"/><rect x="266" y="98" width="12" height="84" fill="#ffcf5c"/>
+<circle cx="200" cy="140" r="33" fill="#fff"/><text x="200" y="157" text-anchor="middle" font-size="48" font-family="Lilita One,Arial Black,sans-serif" fill="#a5142b">?</text></g>
+<g fill="#fff"><circle cx="24" cy="84" r="4"/><circle cx="96" cy="60" r="5"/><circle cx="312" cy="76" r="5"/><circle cx="380" cy="70" r="4"/><circle cx="106" cy="216" r="4"/><circle cx="286" cy="212" r="5"/></g></svg>`;
+const V={
+start:()=>`${top("")}${cracker}<h1>Family Christmas quiz 2</h1><p>${N} rounds of ${Q} questions, the same on every phone. Answers and scores appear once everyone has locked in.</p>
+<label for="name"><b>Your name</b></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}">${clash?`<p class="warn">${esc(S.name)} is already playing. If that is you, carry on. If not, change the name above.</p>`:""}${offline?`<p class="warn">No connection. Please try again.</p>`:""}
+<div class="stack"><button data-do="${clash?"claim":"begin"}">${clash?"Yes, that is me":"Join the quiz"}</button></div>`,
+lobby:()=>`${top("Joining")}<h1>Who is playing?</h1><p>Wait here until every name is on the list, then all press start.</p><div id="live"></div><div class="stack"><button data-do="ready" id="startb"></button></div>`,
+intro:()=>{const used=S.joker>=0&&S.joker<S.r;return `${top(esc(S.name))}<p>Round ${S.r+1} of ${N}</p><h1>${R[S.r][0]}</h1><p>${R[S.r][1]}.</p>
+${used?`<p>You played your joker on round ${S.joker+1}.</p>`:`<label class="joker" for="joker"><input type="checkbox" id="joker" ${S.joker===S.r?"checked":""}><span><b>Play my joker</b><br>Doubles your points for this round. You only get one.</span></label>`}
+<div class="stack"><button data-do="go">Start round ${S.r+1}</button></div>`},
+ask:()=>{const k=S.r+"-"+S.q,q=R[S.r][2][S.q];return `${top(`Round ${S.r+1}, question ${S.q+1} of ${Q}`)}<div class="bar"><i style="width:${(S.q+1)/Q*100}%"></i></div><h2>${q[0]}</h2>
+<div class="stack">${O[S.r][S.q].map((o,i)=>`<button class="opt" data-pick="${i}" aria-pressed="${S.a[k]===o}"><b>${L[i]}</b><span>${o}</span></button>`).join("")}</div>
+<div class="row"><button class="quiet" data-do="back" ${S.q?"":"disabled"}>Back</button><button data-do="next" ${S.a[k]?"":"disabled"}>${S.q<Q-1?"Next question":"Lock in my answers"}</button></div>`},
+wait:()=>`${top(`Round ${S.r+1}`)}<h1>Locked in</h1><p>The answers and scores appear by themselves as soon as everyone has locked in.</p><div id="live"></div>
+<div class="stack"><button class="quiet" data-do="reveal">${armed==="reveal"?"Yes, reveal without them":"Reveal without waiting"}</button></div>`,
+result:()=>`${top(`Round ${S.r+1}: ${R[S.r][0]}`)}<h1>${S.r<N-1?"Scores so far":"All rounds done"}</h1><div id="live"></div><p><b>You got ${raw(S.r)} out of ${Q}${S.joker===S.r?", doubled by your joker":""}.</b></p>
+<ol>${R[S.r][2].map((q,i)=>{const a=S.a[S.r+"-"+i],ok=a===q[1][0];return `<li><p><b>${q[0]}</b></p><p class="${ok?"ok":"no"}">${ok?"Correct: ":"Answer: "}${q[1][0]}</p>${ok?"":`<p>You said: ${esc(a)}</p>`}<p>${q[2]}</p></li>`}).join("")}</ol>
+<button data-do="nextround">${S.r<N-1?`On to round ${S.r+2}`:"See the final scores"}</button>`,
+end:()=>`${top("The end")}<h1>Final scores</h1><div id="live"></div><p>The winner chooses who washes up.</p><h2 style="margin-top:28px">Your rounds</h2>
+${R.map((r,i)=>`<div class="score"><span>${r[0]}${S.joker===i?" (joker)":""}</span><b>${pts(i)}</b></div>`).join("")}
+<h2 style="margin-top:32px">Need a tie-break?</h2><p>How many miles is it from Land's End to John o'Groats by the traditional road route? Closest wins.</p>
+${S.tieDone?`<div id="tieb"></div>`:`<label for="tie">Your guess in miles</label><input id="tie" type="number" inputmode="numeric" min="0" value="${esc(S.tie)}"><div class="stack"><button data-do="tie">Lock in my guess</button></div>`}
+<div class="stack"><button class="quiet" data-do="reset">${armed==="reset"?"Tap again to erase my answers":"Start again from the beginning"}</button></div>`
+};
+const sum=(p,n)=>p.pts.slice(0,n).reduce((a,b)=>a+b,0);
+const others=()=>P.filter(p=>!me(p.name));
+const everyone=()=>[{name:S.name,...mine()},...others()];
+const warn=()=>offline?`<p class="warn">Connection lost. Trying again, your answers are safe.</p>`:"";
+const names=f=>warn()+`<div class="board">${everyone().map(p=>`<div class="who${me(p.name)?" me":""}"><b>${esc(p.name)}</b><span>${f(p)}</span>${me(p.name)?"":`<button class="quiet" data-kick="${esc(p.name)}">${armed==="kick"+p.name?"Sure?":"Remove"}</button>`}</div>`).join("")}</div>`;
+const scores=n=>{const a=everyone().sort((x,y)=>sum(y,n)-sum(x,n)||x.name.localeCompare(y.name));return warn()+`<div class="board">${a.map(p=>{const t=sum(p,n),pos=a.findIndex(x=>sum(x,n)===t)+1;return `<div class="${me(p.name)?"me":""}"><b>${pos}</b><b>${esc(p.name)}</b><small>${p.done<n?"still answering":"+"+p.pts[n-1]+" this round"}</small><b>${t}</b></div>`}).join("")}</div>`};
+const tieAll=()=>everyone().every(p=>p.tie!=null);
+const tieBoard=()=>S.tieShow||tieAll()?`<p><b>The answer is 874 miles.</b></p><div class="board">${everyone().filter(p=>p.tie!=null).sort((x,y)=>Math.abs(874-x.tie)-Math.abs(874-y.tie)).map((p,i)=>`<div class="${me(p.name)?"me":""}"><b>${i+1}</b><b>${esc(p.name)}</b><small>${Math.abs(874-p.tie)} out</small><b>${p.tie}</b></div>`).join("")}</div>`:`<p>Your guess of ${esc(S.tie)} is in. Waiting for ${esc(everyone().filter(p=>p.tie==null).map(p=>p.name).join(", "))}.</p><button class="quiet" data-do="tieshow">Reveal without them</button>`;
+const LIVE={lobby:()=>names(()=>"Ready"),wait:()=>names(p=>p.done>S.r?"Locked in":"Still answering"),result:()=>scores(S.r+1),end:()=>scores(N)};
+const live=()=>{const b=document.getElementById("live"),t=document.getElementById("tieb"),g=document.getElementById("startb");if(b&&LIVE[S.view]){const h=LIVE[S.view]();if(b._h!==h){b.innerHTML=h;b._h=h}}if(t){const h=tieBoard();if(t._h!==h){t.innerHTML=h;t._h=h}}if(g)g.textContent=startText()};
+const startText=()=>{const n=everyone().length;return n===1?"Start on my own":`Start with these ${n} players`};
+const draw=()=>{document.documentElement.classList.toggle("big",S.big);app.innerHTML=(V[S.view]||V.start)();live()};
+const check=()=>{if(S.view==="wait"&&P.some(p=>me(p.name))&&everyone().every(p=>p.done>S.r)){go({view:"result"});return true}return false};
+const sync=async()=>{if(busy||S.view==="start"||document.hidden)return;busy=true;try{if(dirty){dirty=false;try{await api({action:"save",name:S.name,pub:mine(),state:S})}catch(e){dirty=true;throw e}}
+if(S.view!=="ask"&&S.view!=="intro"){const l=await api();if(Array.isArray(l))P=l;if(!P.some(p=>me(p.name)))dirty=true}offline=false}catch(e){offline=true}busy=false;if(!check())live()};
+const loop=async()=>{clearTimeout(timer);await sync();timer=setTimeout(loop,dirty?1200:S.view==="wait"||S.view==="lobby"?2500:5000)};
+const go=(o)=>{Object.assign(S,o);armed="";if(S.view!=="start")dirty=true;save();draw();scrollTo(0,0);loop()};
+const arm=k=>{if(armed===k)return true;armed=k;draw();return false};
+const D={
+big(){S.big=!S.big;save();draw()},
+async begin(){S.name=S.name.trim();if(!S.name){document.getElementById("name").focus();return}try{const x=await api({action:"join",name:S.name});offline=false;if(x.exists){clash=true;draw()}else go({view:"lobby",r:0})}catch(e){offline=true;draw()}},
+async claim(){try{const x=await api({action:"join",name:S.name,claim:true});clash=false;offline=false;if(x.state&&x.state.v===1)S={...fresh(),...x.state,big:S.big};go(S.view==="start"?{view:"lobby"}:{})}catch(e){offline=true;draw()}},
+ready(){go({view:"intro",r:0})},
+tieshow(){S.tieShow=true;save();live()},
+go(){go({view:"ask",q:0})},
+back(){go({q:Math.max(0,S.q-1)})},
+next(){if(S.a[S.r+"-"+S.q])go(S.q<Q-1?{q:S.q+1}:{view:"wait"})},
+reveal(){if(arm("reveal"))go({view:"result"})},
+nextround(){go(S.r<N-1?{r:S.r+1,q:0,view:"intro"}:{view:"end"})},
+tie(){if(S.tie!=="")go({tieDone:true})},
+reset(){if(arm("reset")){api({action:"remove",name:S.name}).catch(()=>{});P=[];dirty=false;const {name,big}=S;S=fresh();go({name,big})}}
+};
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+if(b.dataset.kick!==undefined){const n=b.dataset.kick;if(armed!=="kick"+n){armed="kick"+n;live()}else{armed="";P=P.filter(p=>p.name!==n);api({action:"remove",name:n}).catch(()=>{}).then(loop);live()}return}
+if(b.dataset.pick!==undefined){S.a[S.r+"-"+S.q]=O[S.r][S.q][+b.dataset.pick];save();draw();return}
+D[b.dataset.do]?.()});
+app.addEventListener("input",e=>{const t=e.target;if(t.id==="name"){S.name=t.value;if(clash){clash=false;const w=document.querySelector(".warn");if(w)w.remove();const b=document.querySelector("[data-do=claim]");if(b){b.dataset.do="begin";b.textContent="Join the quiz"}}}if(t.id==="tie")S.tie=t.value;if(t.id==="joker")S.joker=t.checked?S.r:-1;save()});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){S={...fresh(),...s};dirty=S.view!=="start"}}catch(e){}
+draw();loop();document.addEventListener("visibilitychange",()=>{if(!document.hidden)loop()});
+}
+</script>
+</body>
+</html>
