@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Family Christmas quiz 3</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#a5142b;--deep:#760c1e;--gold:#ffcf5c;--ink:#2b0a11;--paper:#fff;--green:#0f6b45}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px}html.big{font-size:21px}
+body{margin:0;min-height:100vh;background:var(--red);color:#fff;font:1rem/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:2.7rem}h2{font-size:1.7rem}p{margin:.6rem 0}
+main{max-width:620px;margin:auto;padding:14px 18px 48px}
+button,input{font:inherit;min-height:52px;border-radius:14px;border:0;width:100%;padding:12px 16px}
+button{cursor:pointer;font-weight:800;background:var(--gold);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button.quiet{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff88}
+input{background:#fff;color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:700}
+.top button{width:auto;min-height:44px;padding:6px 14px;font-size:.9rem}
+.art{display:block;width:calc(100% + 36px);margin:0 -18px 18px}
+.stack{display:grid;gap:12px;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:18px}
+.opt{background:#fff;text-align:left;display:flex;gap:12px;align-items:center;font-weight:700}
+.opt b{flex:none;width:2rem;height:2rem;border-radius:50%;background:#f7dfe3;display:grid;place-items:center}
+.opt[aria-pressed=true]{background:var(--gold)}.opt[aria-pressed=true] b{background:var(--ink);color:#fff}
+.bar{height:10px;border-radius:9px;background:var(--deep);overflow:hidden;margin:8px 0 22px}.bar i{display:block;height:100%;background:var(--gold)}
+.joker{display:flex;gap:12px;align-items:center;background:var(--deep);border-radius:14px;padding:14px;margin-top:18px}
+.joker input{width:28px;min-height:28px;height:28px;flex:none;accent-color:var(--gold)}
+.num{font-size:5.4rem;color:var(--gold)}
+ol{list-style:none;padding:0;margin:20px 0}
+li{background:#fff;color:var(--ink);padding:14px 16px;border-radius:14px;margin-bottom:10px}
+li p{margin:.25rem 0}li .ok{color:var(--green);font-weight:800}li .no{color:var(--red);font-weight:800}
+.score{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff44}
+.board{background:var(--deep);border-radius:14px;padding:6px 16px;margin:18px 0}
+.board div{display:grid;grid-template-columns:2rem 1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff33}
+.board div:last-child{border:0}.board .me{color:var(--gold)}.board b:last-child{font-size:1.5rem;min-width:2.2rem;text-align:right}
+.board small{font-size:.85rem}.board .who{grid-template-columns:1fr auto auto}
+.board button{width:auto;min-height:44px;padding:4px 12px;font-size:.85rem}
+.warn{background:var(--gold);color:var(--ink);padding:10px 14px;border-radius:14px;font-weight:700}
+body{display:flex;flex-direction:column}main{position:relative;z-index:1;width:100%;margin:0 auto}.holly{flex:none}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#snow svg{position:absolute;top:-40px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),calc(100vh + 80px)) rotate(300deg)}}
+.holly{display:block;width:100%;height:64px;position:relative;z-index:1;pointer-events:none}
+.foot{height:120px;margin-top:auto}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="flake" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"><path id="arm" d="M0 0V-14M0 -9L-4 -13M0 -9L4 -13M0 -5L-3 -8M0 -5L3 -8"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g>
+<g id="leaf"><path d="M0 0Q5 -9 11 -7Q15 -14 21 -9Q27 -13 31 -7Q37 -8 44 0Q37 8 31 7Q27 13 21 9Q15 14 11 7Q5 9 0 0Z" fill="#17905f"/><path d="M0 0Q5 9 11 7Q15 14 21 9Q27 13 31 7Q37 8 44 0Z" fill="#0f6b45"/><path d="M2 0H40" stroke="#8fd3b0" stroke-width="1.2"/></g>
+<g id="sprig"><use href="#leaf" transform="rotate(18)"/><use href="#leaf" transform="rotate(162)"/><use href="#leaf" transform="translate(0 2) rotate(90) scale(.8)"/><g fill="#ff4b5c"><circle cx="-6" cy="1" r="6"/><circle cx="6" cy="1" r="6"/><circle cx="0" cy="10" r="6"/></g><g fill="#fff"><circle cx="-8" cy="-1" r="1.5"/><circle cx="4" cy="-1" r="1.5"/><circle cx="-2" cy="8" r="1.5"/></g></g>
+<pattern id="garland" width="130" height="64" patternUnits="userSpaceOnUse"><path d="M0 8Q65 40 130 8" stroke="#0f6b45" stroke-width="5" fill="none"/><circle cx="8" cy="16" r="5" fill="#ffcf5c"/><circle cx="122" cy="16" r="5" fill="#ffcf5c"/><use href="#sprig" transform="translate(65 18)"/></pattern>
+</defs></svg>
+<svg class="holly" aria-hidden="true"><rect width="100%" height="64" fill="url(#garland)"/></svg>
+<main id="app"><h1>Family Christmas quiz 3</h1><p>Loading the questions…</p></main>
+<svg class="holly foot" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 80Q90 45 200 78T400 66V120H0Z" fill="#fff"/><path d="M0 100Q120 74 230 100T400 92V120H0Z" fill="#f3d9de"/><use href="#sprig" transform="translate(70 62) scale(1.1)"/><use href="#sprig" transform="translate(325 72) scale(1.1)"/></svg>
+<script>
+document.getElementById("snow").innerHTML=Array.from({length:26},()=>{const r=Math.random,z=12+r()*20,t=9+r()*11;return `<svg viewBox="-16 -16 32 32" width="${z}" height="${z}" style="left:${r()*100}%;opacity:${.15+r()*.3};--dx:${r()*80-40}px;animation-duration:${t}s;animation-delay:-${r()*t}s"><use href="#flake"/></svg>`}).join("");
+{
+// In every question the first option is the correct one; options are shuffled the same way on every phone.
+const TF=1;
+const R=[
+["History","From the Pharaohs to Napoleon",[
+["In which year was Magna Carta sealed?", ["1215", "1066", "1314", "1415"], "King John agreed to it at Runnymede, beside the Thames."],
+["Who was the last of Henry VIII's six wives?", ["Catherine Parr", "Catherine Howard", "Jane Seymour", "Anne of Cleves"], "They married in 1543, and she outlived him."],
+["Where did the Great Fire of London start in 1666?", ["In a bakery", "In a tavern", "In a stable", "In a candle shop"], "It was Thomas Farriner's bakery in Pudding Lane."],
+["On which island did Napoleon die in exile?", ["St Helena", "Elba", "Corsica", "Malta"], "He had already escaped from Elba, so this one was much further away."],
+["Which of the Seven Wonders of the Ancient World still stands?", ["Great Pyramid of Giza", "Colossus of Rhodes", "Lighthouse of Alexandria", "Temple of Artemis"], "It was also the oldest of the seven."],
+["Which king reigned for more than 72 years?", ["Louis XIV of France", "George III of Britain", "Franz Joseph of Austria", "Philip II of Spain"], "He came to the throne in 1643, aged four."]]],
+["Horse anatomy","Hold your horses and read the question",[
+["To which point is a horse's height measured?", ["The withers", "The poll", "The croup", "The top of the ears"], "It is the ridge between the shoulder blades, which stays still when the head moves."],
+["Horses are measured in hands. How long is one hand?", ["4 inches", "3 inches", "5 inches", "6 inches"], "So a horse of 15 hands stands 60 inches, or 5 feet."],
+["A horse's stifle is the equivalent of which human joint?", ["Knee", "Hip", "Ankle", "Elbow"], "It is at the top of the hind leg and has a kneecap, just like ours."],
+["The joint called the knee on a horse's front leg matches which human joint?", ["Wrist", "Elbow", "Knee", "Shoulder"], "It is properly called the carpus."],
+["Where on a horse would you find the frog?", ["Under the hoof", "In the throat", "Behind the ear", "At the base of the tail"], "This rubbery, V-shaped pad helps with grip and absorbing shock."],
+["Which of these bones does a horse not have?", ["Collarbone", "Kneecap", "Shoulder blade", "Breastbone"], "The front legs are attached to the body by muscle and soft tissue alone."]]],
+["Sport","No need to warm up",[
+["Which team did England beat in the 1966 World Cup final?", ["West Germany", "Portugal", "Argentina", "Brazil"], "It finished 4-2 after extra time, with three goals from Geoff Hurst."],
+["How many points is a try worth in rugby union?", ["Five", "Three", "Four", "Seven"], "It went up from four in 1992."],
+["What is the usual maximum break in snooker?", ["147", "140", "155", "180"], "That is fifteen reds, fifteen blacks and then all the colours."],
+["How many players from each team are on court in netball?", ["Seven", "Five", "Six", "Eight"], "Each wears a bib showing her position and where she may go."],
+["Which city hosted the first modern Olympic Games in 1896?", ["Athens", "Paris", "London", "Rome"], "Paris followed in 1900 and St Louis in 1904."],
+["At which racecourse is the Grand National run?", ["Aintree", "Cheltenham", "Ascot", "Epsom"], "There are thirty fences to jump over more than four miles."]]],
+["Science and space","Lab coats optional",[
+["Which planet has the most known moons?", ["Saturn", "Jupiter", "Uranus", "Neptune"], "It has well over 200."],
+["Which metal has the chemical symbol Au?", ["Gold", "Silver", "Aluminium", "Copper"], "It comes from the Latin word aurum."],
+["Who discovered penicillin in 1928?", ["Alexander Fleming", "Louis Pasteur", "Joseph Lister", "Edward Jenner"], "He came back from holiday to find mould on one of his dishes."],
+["What is the largest organ of the human body?", ["Skin", "Liver", "Lungs", "Brain"], "The liver is the largest organ on the inside."],
+["About how long does sunlight take to reach the Earth?", ["Eight minutes", "One second", "One hour", "One day"], "It travels about 93 million miles in that time."],
+["Which is the hottest planet in the solar system?", ["Venus", "Mercury", "Mars", "Jupiter"], "Its thick atmosphere traps heat, keeping it at about 460 degrees Celsius."]]],
+["Food around the world","A world tour without leaving the sofa",[
+["Paella comes from which Spanish region?", ["Valencia", "Andalusia", "Catalonia", "Galicia"], "The traditional version has rabbit and chicken, with no seafood."],
+["What is tofu made from?", ["Soya beans", "Chickpeas", "Rice", "Coconut"], "Soya milk is curdled and pressed, much like cheese."],
+["Which nut is used to make marzipan?", ["Almond", "Hazelnut", "Walnut", "Cashew"], "Ground almonds and sugar, and plenty of it on a Christmas cake."],
+["The croissant is descended from a pastry from which country?", ["Austria", "Belgium", "Switzerland", "Italy"], "The kipferl reached Paris with a Viennese bakery in the 1830s."],
+["Feta cheese is made mainly from the milk of which animal?", ["Sheep", "Cow", "Buffalo", "Donkey"], "Up to 30 per cent goat's milk is allowed as well."],
+["Which spirit goes into a mojito?", ["Rum", "Gin", "Vodka", "Tequila"], "With mint, lime, sugar and soda water. It comes from Cuba."]]],
+["Words and languages","Mind your spelling",[
+["What does the word hippopotamus mean in Greek?", ["River horse", "Water pig", "Mud king", "Fat cow"], "Hippos is horse and potamos is river."],
+["The words bungalow and shampoo came into English from which language?", ["Hindi", "Arabic", "Turkish", "Malay"], "A bungalow was a house in the Bengal style."],
+["Which letter is used most often in English?", ["E", "A", "T", "S"], "T comes second and A third."],
+["What is special about a palindrome?", ["It reads the same backwards", "It has no vowels", "It sounds like its meaning", "It uses every letter"], "Level, racecar and Hannah are all examples."],
+["What does the Scots word dreich describe?", ["Dull, wet weather", "A strong whisky", "A narrow lane", "A noisy party"], "It is regularly voted a favourite Scots word."],
+["Which language has the most native speakers in the world?", ["Mandarin Chinese", "English", "Spanish", "Hindi"], "English has the most speakers once second languages are counted."]]],
+["True or false, round three","By now you should know who is bluffing",[
+["Horses can breathe through their mouths when they run.", ["False", "True"], "False. They breathe only through the nose.",TF],
+["Teaching at Oxford began before the Aztecs founded their capital.", ["True", "False"], "True. Oxford was teaching by 1096. Tenochtitlan dates from about 1325.",TF],
+["Wombats produce cube-shaped droppings.", ["True", "False"], "True. The shape is formed in the last part of the gut.",TF],
+["Napoleon was unusually short for a man of his time.", ["False", "True"], "False. He was about 5 foot 6 or 7, which was average or a little above.",TF],
+["Tug of war was once an Olympic sport.", ["True", "False"], "True. It featured from 1900 to 1920, and Britain won gold twice.",TF],
+["We only use ten per cent of our brains.", ["False", "True"], "False. Scans show that we use practically all of it.",TF]]],
+["Planes, trains and automobiles","All aboard for the last round",[
+["Which locomotive won the Rainhill Trials in 1829?", ["Rocket", "Locomotion No. 1", "Puffing Billy", "Sans Pareil"], "It was built by Robert Stephenson and Company."],
+["Which steam locomotive set the world speed record of 126 mph in 1938?", ["Mallard", "Flying Scotsman", "Evening Star", "Tornado"], "The record still stands. You can see her at the museum in York."],
+["In which US state did the Wright brothers make their first powered flight?", ["North Carolina", "Ohio", "California", "Florida"], "It was near Kitty Hawk in 1903 and lasted 12 seconds."],
+["In which city was the Titanic built?", ["Belfast", "Southampton", "Liverpool", "Glasgow"], "She was built at the Harland and Wolff shipyard."],
+["In which of these countries do people drive on the left?", ["Japan", "Sweden", "Canada", "Portugal"], "Sweden did too, until it switched sides overnight in 1967."],
+["Who designed the original Mini, launched in 1959?", ["Alec Issigonis", "Colin Chapman", "William Lyons", "Ferdinand Porsche"], "He turned the engine sideways to make room for the passengers."]]]
+];
+const ROOM=(new URLSearchParams(location.search).get("room")||"three").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,20)||"three";
+const N=R.length,Q=6,KEY="xmas-live-"+ROOM,L="ABCD",app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Fixed-seed shuffle: same order everywhere.
+let seed=31415926;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+const O=R.map(r=>r[2].map(q=>{if(q[3])return ["True","False"];const a=[...q[1]];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}));
+const fresh=()=>({view:"start",name:"",r:0,q:0,a:{},joker:-1,big:false,tie:"",v:1});
+let S=fresh(),armed="";
+let P=[],dirty=false,offline=false,clash=false,timer=0,busy=false;
+const me=n=>n.toLowerCase()===S.name.toLowerCase();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const api=async body=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch("/api/game"+(body?"":"?room="+ROOM),body?{method:"POST",signal:c.signal,headers:{"content-type":"application/json"},body:JSON.stringify({room:ROOM,...body})}:{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const done=()=>S.view==="end"?N:S.r+(S.view==="wait"||S.view==="result"?1:0);
+const mine=()=>({done:done(),pts:R.map((x,i)=>i<done()?pts(i):0),tie:S.tieDone?Number(S.tie):null});
+const raw=r=>R[r][2].filter((q,i)=>S.a[r+"-"+i]===q[1][0]).length;
+const pts=r=>raw(r)*(S.joker===r?2:1);
+const total=n=>{let t=0;for(let i=0;i<n;i++)t+=pts(i);return t};
+const top=t=>`<div class="top"><span>${t}</span><button class="quiet" data-do="big">${S.big?"Smaller text":"Bigger text"}</button></div>`;
+const cracker=`<svg class="art" viewBox="0 0 400 230" role="img" aria-label="A Christmas cracker with a paper crown">
+<rect width="400" height="230" fill="#760c1e"/><g fill="#a5142b"><circle cx="40" cy="40" r="26"/><circle cx="350" cy="190" r="34"/><circle cx="330" cy="34" r="16"/><circle cx="70" cy="200" r="18"/></g>
+<path d="M135 96 L128 34 L156 62 L178 22 L200 58 L222 22 L244 62 L272 34 L265 96Z" fill="#ffcf5c"/><path d="M200 58 L222 22 L244 62 L272 34 L265 96 H200Z" fill="#f0b233"/>
+<g transform="rotate(-6 200 140)"><ellipse cx="200" cy="190" rx="150" ry="9" fill="#5a0816"/>
+<path d="M112 128 L40 96 L52 112 L36 122 L52 136 L34 148 L52 160 L40 180 L112 152Z" fill="#17905f"/><path d="M288 128 L360 96 L348 112 L364 122 L348 136 L366 148 L348 160 L360 180 L288 152Z" fill="#0f6b45"/>
+<rect x="110" y="98" width="180" height="84" rx="14" fill="#17905f"/><path d="M110 146H290V168a14 14 0 0 1-14 14H124a14 14 0 0 1-14-14Z" fill="#0f6b45"/>
+<rect x="122" y="98" width="12" height="84" fill="#ffcf5c"/><rect x="266" y="98" width="12" height="84" fill="#ffcf5c"/>
+<circle cx="200" cy="140" r="33" fill="#fff"/><text x="200" y="157" text-anchor="middle" font-size="48" font-family="Lilita One,Arial Black,sans-serif" fill="#a5142b">?</text></g>
+<g fill="#fff"><circle cx="24" cy="84" r="4"/><circle cx="96" cy="60" r="5"/><circle cx="312" cy="76" r="5"/><circle cx="380" cy="70" r="4"/><circle cx="106" cy="216" r="4"/><circle cx="286" cy="212" r="5"/></g></svg>`;
+const V={
+start:()=>`${top("")}${cracker}<h1>Family Christmas quiz 3</h1><p>${N} rounds of ${Q} questions, the same on every phone. Answers and scores appear once everyone has locked in.</p>
+<label for="name"><b>Your name</b></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}">${clash?`<p class="warn">${esc(S.name)} is already playing. If that is you, carry on. If not, change the name above.</p>`:""}${offline?`<p class="warn">No connection. Please try again.</p>`:""}
+<div class="stack"><button data-do="${clash?"claim":"begin"}">${clash?"Yes, that is me":"Join the quiz"}</button></div>`,
+lobby:()=>`${top("Joining")}<h1>Who is playing?</h1><p>Wait here until every name is on the list, then all press start.</p><div id="live"></div><div class="stack"><button data-do="ready" id="startb"></button></div>`,
+intro:()=>{const used=S.joker>=0&&S.joker<S.r;return `${top(esc(S.name))}<p>Round ${S.r+1} of ${N}</p><h1>${R[S.r][0]}</h1><p>${R[S.r][1]}.</p>
+${used?`<p>You played your joker on round ${S.joker+1}.</p>`:`<label class="joker" for="joker"><input type="checkbox" id="joker" ${S.joker===S.r?"checked":""}><span><b>Play my joker</b><br>Doubles your points for this round. You only get one.</span></label>`}
+<div class="stack"><button data-do="go">Start round ${S.r+1}</button></div>`},
+ask:()=>{const k=S.r+"-"+S.q,q=R[S.r][2][S.q];return `${top(`Round ${S.r+1}, question ${S.q+1} of ${Q}`)}<div class="bar"><i style="width:${(S.q+1)/Q*100}%"></i></div><h2>${q[0]}</h2>
+<div class="stack">${O[S.r][S.q].map((o,i)=>`<button class="opt" data-pick="${i}" aria-pressed="${S.a[k]===o}"><b>${L[i]}</b><span>${o}</span></button>`).join("")}</div>
+<div class="row"><button class="quiet" data-do="back" ${S.q?"":"disabled"}>Back</button><button data-do="next" ${S.a[k]?"":"disabled"}>${S.q<Q-1?"Next question":"Lock in my answers"}</button></div>`},
+wait:()=>`${top(`Round ${S.r+1}`)}<h1>Locked in</h1><p>The answers and scores appear by themselves as soon as everyone has locked in.</p><div id="live"></div>
+<div class="stack"><button class="quiet" data-do="reveal">${armed==="reveal"?"Yes, reveal without them":"Reveal without waiting"}</button></div>`,
+result:()=>`${top(`Round ${S.r+1}: ${R[S.r][0]}`)}<h1>${S.r<N-1?"Scores so far":"All rounds done"}</h1><div id="live"></div><p><b>You got ${raw(S.r)} out of ${Q}${S.joker===S.r?", doubled by your joker":""}.</b></p>
+<ol>${R[S.r][2].map((q,i)=>{const a=S.a[S.r+"-"+i],ok=a===q[1][0];return `<li><p><b>${q[0]}</b></p><p class="${ok?"ok":"no"}">${ok?"Correct: ":"Answer: "}${q[1][0]}</p>${ok?"":`<p>You said: ${esc(a)}</p>`}<p>${q[2]}</p></li>`}).join("")}</ol>
+<button data-do="nextround">${S.r<N-1?`On to round ${S.r+2}`:"See the final scores"}</button>`,
+end:()=>`${top("The end")}<h1>Final scores</h1><div id="live"></div><p>The winner chooses who washes up.</p><h2 style="margin-top:28px">Your rounds</h2>
+${R.map((r,i)=>`<div class="score"><span>${r[0]}${S.joker===i?" (joker)":""}</span><b>${pts(i)}</b></div>`).join("")}
+<h2 style="margin-top:32px">Need a tie-break?</h2><p>How many bones are there in a horse's skeleton? Closest wins.</p>
+${S.tieDone?`<div id="tieb"></div>`:`<label for="tie">Your guess</label><input id="tie" type="number" inputmode="numeric" min="0" value="${esc(S.tie)}"><div class="stack"><button data-do="tie">Lock in my guess</button></div>`}
+<div class="stack"><button class="quiet" data-do="reset">${armed==="reset"?"Tap again to erase my answers":"Start again from the beginning"}</button></div>`
+};
+const sum=(p,n)=>p.pts.slice(0,n).reduce((a,b)=>a+b,0);
+const others=()=>P.filter(p=>!me(p.name));
+const everyone=()=>[{name:S.name,...mine()},...others()];
+const warn=()=>offline?`<p class="warn">Connection lost. Trying again, your answers are safe.</p>`:"";
+const names=f=>warn()+`<div class="board">${everyone().map(p=>`<div class="who${me(p.name)?" me":""}"><b>${esc(p.name)}</b><span>${f(p)}</span>${me(p.name)?"":`<button class="quiet" data-kick="${esc(p.name)}">${armed==="kick"+p.name?"Sure?":"Remove"}</button>`}</div>`).join("")}</div>`;
+const scores=n=>{const a=everyone().sort((x,y)=>sum(y,n)-sum(x,n)||x.name.localeCompare(y.name));return warn()+`<div class="board">${a.map(p=>{const t=sum(p,n),pos=a.findIndex(x=>sum(x,n)===t)+1;return `<div class="${me(p.name)?"me":""}"><b>${pos}</b><b>${esc(p.name)}</b><small>${p.done<n?"still answering":"+"+p.pts[n-1]+" this round"}</small><b>${t}</b></div>`}).join("")}</div>`};
+const tieAll=()=>everyone().every(p=>p.tie!=null);
+const tieBoard=()=>S.tieShow||tieAll()?`<p><b>The usual answer is 205 bones.</b></p><div class="board">${everyone().filter(p=>p.tie!=null).sort((x,y)=>Math.abs(205-x.tie)-Math.abs(205-y.tie)).map((p,i)=>`<div class="${me(p.name)?"me":""}"><b>${i+1}</b><b>${esc(p.name)}</b><small>${Math.abs(205-p.tie)} out</small><b>${p.tie}</b></div>`).join("")}</div>`:`<p>Your guess of ${esc(S.tie)} is in. Waiting for ${esc(everyone().filter(p=>p.tie==null).map(p=>p.name).join(", "))}.</p><button class="quiet" data-do="tieshow">Reveal without them</button>`;
+const LIVE={lobby:()=>names(()=>"Ready"),wait:()=>names(p=>p.done>S.r?"Locked in":"Still answering"),result:()=>scores(S.r+1),end:()=>scores(N)};
+const live=()=>{const b=document.getElementById("live"),t=document.getElementById("tieb"),g=document.getElementById("startb");if(b&&LIVE[S.view]){const h=LIVE[S.view]();if(b._h!==h){b.innerHTML=h;b._h=h}}if(t){const h=tieBoard();if(t._h!==h){t.innerHTML=h;t._h=h}}if(g)g.textContent=startText()};
+const startText=()=>{const n=everyone().length;return n===1?"Start on my own":`Start with these ${n} players`};
+const draw=()=>{document.documentElement.classList.toggle("big",S.big);app.innerHTML=(V[S.view]||V.start)();live()};
+const check=()=>{if(S.view==="wait"&&P.some(p=>me(p.name))&&everyone().every(p=>p.done>S.r)){go({view:"result"});return true}return false};
+const sync=async()=>{if(busy||S.view==="start"||document.hidden)return;busy=true;try{if(dirty){dirty=false;try{await api({action:"save",name:S.name,pub:mine(),state:S})}catch(e){dirty=true;throw e}}
+if(S.view!=="ask"&&S.view!=="intro"){const l=await api();if(Array.isArray(l))P=l;if(!P.some(p=>me(p.name)))dirty=true}offline=false}catch(e){offline=true}busy=false;if(!check())live()};
+const loop=async()=>{clearTimeout(timer);await sync();timer=setTimeout(loop,dirty?1200:S.view==="wait"||S.view==="lobby"?2500:5000)};
+const go=(o)=>{Object.assign(S,o);armed="";if(S.view!=="start")dirty=true;save();draw();scrollTo(0,0);loop()};
+const arm=k=>{if(armed===k)return true;armed=k;draw();return false};
+const D={
+big(){S.big=!S.big;save();draw()},
+async begin(){S.name=S.name.trim();if(!S.name){document.getElementById("name").focus();return}try{const x=await api({action:"join",name:S.name});offline=false;if(x.exists){clash=true;draw()}else go({view:"lobby",r:0})}catch(e){offline=true;draw()}},
+async claim(){try{const x=await api({action:"join",name:S.name,claim:true});clash=false;offline=false;if(x.state&&x.state.v===1)S={...fresh(),...x.state,big:S.big};go(S.view==="start"?{view:"lobby"}:{})}catch(e){offline=true;draw()}},
+ready(){go({view:"intro",r:0})},
+tieshow(){S.tieShow=true;save();live()},
+go(){go({view:"ask",q:0})},
+back(){go({q:Math.max(0,S.q-1)})},
+next(){if(S.a[S.r+"-"+S.q])go(S.q<Q-1?{q:S.q+1}:{view:"wait"})},
+reveal(){if(arm("reveal"))go({view:"result"})},
+nextround(){go(S.r<N-1?{r:S.r+1,q:0,view:"intro"}:{view:"end"})},
+tie(){if(S.tie!=="")go({tieDone:true})},
+reset(){if(arm("reset")){api({action:"remove",name:S.name}).catch(()=>{});P=[];dirty=false;const {name,big}=S;S=fresh();go({name,big})}}
+};
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+if(b.dataset.kick!==undefined){const n=b.dataset.kick;if(armed!=="kick"+n){armed="kick"+n;live()}else{armed="";P=P.filter(p=>p.name!==n);api({action:"remove",name:n}).catch(()=>{}).then(loop);live()}return}
+if(b.dataset.pick!==undefined){S.a[S.r+"-"+S.q]=O[S.r][S.q][+b.dataset.pick];save();draw();return}
+D[b.dataset.do]?.()});
+app.addEventListener("input",e=>{const t=e.target;if(t.id==="name"){S.name=t.value;if(clash){clash=false;const w=document.querySelector(".warn");if(w)w.remove();const b=document.querySelector("[data-do=claim]");if(b){b.dataset.do="begin";b.textContent="Join the quiz"}}}if(t.id==="tie")S.tie=t.value;if(t.id==="joker")S.joker=t.checked?S.r:-1;save()});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){S={...fresh(),...s};dirty=S.view!=="start"}}catch(e){}
+draw();loop();document.addEventListener("visibilitychange",()=>{if(!document.hidden)loop()});
+}
+</script>
+</body>
+</html>
