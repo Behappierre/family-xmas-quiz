@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Family Christmas quiz</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#a5142b;--deep:#760c1e;--gold:#ffcf5c;--ink:#2b0a11;--paper:#fff;--green:#0f6b45}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px}html.big{font-size:21px}
+body{margin:0;min-height:100vh;background:var(--red);color:#fff;font:1rem/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:2.7rem}h2{font-size:1.7rem}p{margin:.6rem 0}
+main{max-width:620px;margin:auto;padding:14px 18px 48px}
+button,input{font:inherit;min-height:52px;border-radius:14px;border:0;width:100%;padding:12px 16px}
+button{cursor:pointer;font-weight:800;background:var(--gold);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button.quiet{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff88}
+input{background:#fff;color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:700}
+.top button{width:auto;min-height:44px;padding:6px 14px;font-size:.9rem}
+.art{display:block;width:calc(100% + 36px);margin:0 -18px 18px}
+.stack{display:grid;gap:12px;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:18px}
+.opt{background:#fff;text-align:left;display:flex;gap:12px;align-items:center;font-weight:700}
+.opt b{flex:none;width:2rem;height:2rem;border-radius:50%;background:#f7dfe3;display:grid;place-items:center}
+.opt[aria-pressed=true]{background:var(--gold)}.opt[aria-pressed=true] b{background:var(--ink);color:#fff}
+.bar{height:10px;border-radius:9px;background:var(--deep);overflow:hidden;margin:8px 0 22px}.bar i{display:block;height:100%;background:var(--gold)}
+.joker{display:flex;gap:12px;align-items:center;background:var(--deep);border-radius:14px;padding:14px;margin-top:18px}
+.joker input{width:28px;min-height:28px;height:28px;flex:none;accent-color:var(--gold)}
+.num{font-size:5.4rem;color:var(--gold)}
+ol{list-style:none;padding:0;margin:20px 0}
+li{background:#fff;color:var(--ink);padding:14px 16px;border-radius:14px;margin-bottom:10px}
+li p{margin:.25rem 0}li .ok{color:var(--green);font-weight:800}li .no{color:var(--red);font-weight:800}
+.score{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff44}
+.board{background:var(--deep);border-radius:14px;padding:6px 16px;margin:18px 0}
+.board div{display:grid;grid-template-columns:2rem 1fr auto auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff33}
+.board div:last-child{border:0}.board .me{color:var(--gold)}.board b:last-child{font-size:1.5rem;min-width:2.2rem;text-align:right}
+.board small{font-size:.85rem}.board .who{grid-template-columns:1fr auto auto}
+.board button{width:auto;min-height:44px;padding:4px 12px;font-size:.85rem}
+.warn{background:var(--gold);color:var(--ink);padding:10px 14px;border-radius:14px;font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"><h1>Family Christmas quiz</h1><p>Loading the questions…</p></main>
+<script>
+{
+// In every question the first option is the correct one; options are shuffled the same way on every phone.
+const TF=1;
+const R=[
+["Christmas past and present","Carols, customs and a certain Mr Scrooge",[
+["Which country gives London the Christmas tree in Trafalgar Square?",["Norway","Sweden","Denmark","Finland"],"An annual thank you for British support in the Second World War, sent since 1947."],
+["In The Twelve Days of Christmas, how many lords are a-leaping?",["Ten","Nine","Eleven","Twelve"],"Nine ladies dancing, ten lords, eleven pipers, twelve drummers."],
+["Who was the first British monarch to give a Christmas broadcast, in 1932?",["George V","Edward VIII","George VI","Elizabeth II"],"He spoke live on the radio from Sandringham."],
+["What was the name of Scrooge's late business partner?",["Jacob Marley","Bob Cratchit","Mr Fezziwig","Fred Dorrit"],"His ghost arrives dragging chains."],
+["Which Christmas plant is a parasite that grows on trees?",["Mistletoe","Holly","Ivy","Poinsettia"],"It draws water and nutrients from its host tree. Ivy only climbs."],
+["The poinsettia is originally from which country?",["Mexico","Spain","India","Turkey"],"It is named after Joel Poinsett, an American envoy to Mexico."]]],
+["Through the decades","One question each from the 1950s to the 2010s, give or take",[
+["In which year did sweet rationing end for good in Britain?",["1953","1945","1949","1958"],"February 1953. An earlier attempt in 1949 failed because demand was too high."],
+["Which airliner made its first flight in 1969?",["Concorde","de Havilland Comet","Vickers VC10","Lockheed TriStar"],"It first flew from Toulouse in March 1969."],
+["Before Britain went decimal in 1971, how many pennies made a pound?",["240","120","144","200"],"Twelve pence to a shilling, twenty shillings to a pound."],
+["In which month of 1989 did the Berlin Wall fall?",["November","June","August","December"],"The night of 9 November."],
+["Which egg-shaped virtual pet was a playground craze in 1997?",["Tamagotchi","Furby","Beanie Baby","Game Boy"],"It came from the Japanese company Bandai."],
+["Which 2016 phone game sent people into parks hunting creatures?",["Pokémon Go","Candy Crush","Angry Birds","Among Us"],"It launched in July 2016."]]],
+["Food and drink","Best played before the cheese board",[
+["Which spice comes from the crocus flower?",["Saffron","Turmeric","Paprika","Cumin"],"Each flower gives only three strands, which is why it costs so much."],
+["Stollen is a Christmas bread from which country?",["Germany","Poland","Switzerland","Denmark"],"The most famous version comes from Dresden."],
+["In which town was Marmite first produced, in 1902?",["Burton upon Trent","Norwich","Reading","Bristol"],"It is made from brewer's yeast, and the town had plenty of that."],
+["Panettone comes from which Italian city?",["Milan","Naples","Rome","Venice"],"It is now eaten at Christmas all over the world."],
+["What gives Earl Grey tea its flavour?",["Bergamot","Jasmine","Lavender","Lemongrass"],"Bergamot is a citrus fruit grown mostly in southern Italy."],
+["Bubble and squeak is traditionally made from which leftovers?",["Potato and cabbage","Carrots and peas","Parsnips and leeks","Swede and onion"],"The name comes from the noise in the frying pan."]]],
+["Around the world","No looking at maps",[
+["What is the capital of Australia?",["Canberra","Sydney","Melbourne","Perth"],"It was purpose built as a compromise between Sydney and Melbourne."],
+["Counting overseas territories, which country has the most time zones?",["France","Russia","United States","China"],"France has twelve. China officially uses just one."],
+["What is the longest river in the United Kingdom?",["Severn","Thames","Trent","Tay"],"About 220 miles, just longer than the Thames."],
+["What is the smallest country in the world by area?",["Vatican City","Monaco","San Marino","Nauru"],"Less than half a square kilometre."],
+["Which sea has no coastline at all?",["Sargasso Sea","Coral Sea","Tasman Sea","Caspian Sea"],"It is bounded by Atlantic currents rather than by land."],
+["Which city lies on two continents?",["Istanbul","Cairo","Athens","Moscow"],"The Bosphorus divides its European and Asian sides."]]],
+["Music","Humming is allowed, helping is not",[
+["Last Christmas by Wham! was released in 1984. When did it first become the UK Christmas number one?",["2023","1984","2004","2017"],"It took 39 years. Band Aid beat it in 1984."],
+["Which is the best-selling single of all time, according to Guinness World Records?",["White Christmas","Candle in the Wind","Bohemian Rhapsody","Do They Know It's Christmas?"],"Bing Crosby's recording, with estimated sales of 50 million."],
+["ABBA won Eurovision in 1974. Where was the contest held?",["Brighton","Harrogate","Edinburgh","Stockholm"],"They won with Waterloo at the Brighton Dome."],
+["How many keys are there on a standard full-size piano?",["88","76","84","96"],"52 white and 36 black."],
+["Who composed The Nutcracker?",["Tchaikovsky","Prokofiev","Strauss","Chopin"],"It was first performed in St Petersburg in 1892."],
+["Which Taylor Swift album is named after the year she was born?",["1989","1987","1991","1993"],"She was born on 13 December 1989."]]],
+["Film and telly","From black and white to streaming",[
+["In Home Alone, where is Kevin's family flying to?",["Paris","London","Rome","Miami"],"In the second film they head for Florida, and he ends up in New York."],
+["What is the angel called in It's a Wonderful Life?",["Clarence","Gabriel","Ernest","Harold"],"Clarence Odbody, who is trying to earn his wings."],
+["In which year did Coronation Street begin?",["1960","1955","1965","1970"],"The first episode went out on 9 December 1960."],
+["What was the Trotters' three-wheeled van in Only Fools and Horses?",["Reliant Regal","Reliant Robin","Bond Minicar","Morris Minor"],"Nearly everyone says Robin, but it was a Regal Supervan."],
+["What is Wallace's favourite cheese in Wallace and Gromit?",["Wensleydale","Stilton","Red Leicester","Cheddar"],"The films gave a real boost to the creamery in Hawes."],
+["In which fictional town is Stranger Things set?",["Hawkins","Riverdale","Sunnydale","Derry"],"Hawkins, Indiana."]]],
+["True or false","Fifty fifty, so no excuses",[
+["Botanically speaking, a banana is a berry.",["True","False"],"True. A strawberry, on the other hand, is not.",TF],
+["It is still illegal to eat mince pies on Christmas Day in England.",["False","True"],"False. It is a popular myth based on 17th century Puritan rules.",TF],
+["A goldfish has a memory of about three seconds.",["False","True"],"False. Goldfish can remember things for months.",TF],
+["Jingle Bells was played in space in 1965.",["True","False"],"True. The Gemini 6 astronauts played it on a harmonica and bells.",TF],
+["A day on Venus lasts longer than a year on Venus.",["True","False"],"True. It takes about 243 Earth days to spin once, but 225 to orbit the Sun.",TF],
+["The Great Wall of China can be seen from the Moon with the naked eye.",["False","True"],"False. It is far too narrow to make out from there.",TF]]],
+["The generation gap","The youngest and the oldest both have an advantage",[
+["If someone young has “rizz”, what do they have?",["Charm","Money","A cold","Bad luck"],"Short for charisma, and Oxford's word of the year for 2023."],
+["What was a mangle used for?",["Squeezing water from washing","Beating carpets","Chopping vegetables","Sharpening knives"],"Wet clothes went between two rollers."],
+["If a song “slaps”, what is it?",["Excellent","Too loud","Out of tune","Very short"],"High praise, in fact."],
+["What does an antimacassar protect?",["The back of a chair","A teapot","A gentleman's shoes","A dining table"],"Macassar was a hair oil that stained the furniture."],
+["If someone is being “delulu”, what are they?",["Delusional","Delighted","Late","Hungry"],"Usually said of someone with unrealistic romantic hopes."],
+["How much was half a crown worth?",["Two shillings and sixpence","Two shillings","Five shillings","One shilling and threepence"],"Eight of them made a pound."]]]
+];
+const ROOM=(new URLSearchParams(location.search).get("room")||"home").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,20)||"home";
+const N=R.length,Q=6,KEY="xmas-live-"+ROOM,L="ABCD",app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Fixed-seed shuffle: same order everywhere.
+let seed=20261225;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+const O=R.map(r=>r[2].map(q=>{if(q[3])return ["True","False"];const a=[...q[1]];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}));
+const fresh=()=>({view:"start",name:"",r:0,q:0,a:{},joker:-1,big:false,tie:"",v:1});
+let S=fresh(),armed="";
+let P=[],dirty=false,offline=false,clash=false,timer=0,busy=false;
+const me=n=>n.toLowerCase()===S.name.toLowerCase();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const api=async body=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch("/api/game"+(body?"":"?room="+ROOM),body?{method:"POST",signal:c.signal,headers:{"content-type":"application/json"},body:JSON.stringify({room:ROOM,...body})}:{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const done=()=>S.view==="end"?N:S.r+(S.view==="wait"||S.view==="result"?1:0);
+const mine=()=>({done:done(),pts:R.map((x,i)=>i<done()?pts(i):0),tie:S.tieDone?Number(S.tie):null});
+const raw=r=>R[r][2].filter((q,i)=>S.a[r+"-"+i]===q[1][0]).length;
+const pts=r=>raw(r)*(S.joker===r?2:1);
+const total=n=>{let t=0;for(let i=0;i<n;i++)t+=pts(i);return t};
+const top=t=>`<div class="top"><span>${t}</span><button class="quiet" data-do="big">${S.big?"Smaller text":"Bigger text"}</button></div>`;
+const cracker=`<svg class="art" viewBox="0 0 400 230" role="img" aria-label="A Christmas cracker with a paper crown">
+<rect width="400" height="230" fill="#760c1e"/><g fill="#a5142b"><circle cx="40" cy="40" r="26"/><circle cx="350" cy="190" r="34"/><circle cx="330" cy="34" r="16"/><circle cx="70" cy="200" r="18"/></g>
+<path d="M135 96 L128 34 L156 62 L178 22 L200 58 L222 22 L244 62 L272 34 L265 96Z" fill="#ffcf5c"/><path d="M200 58 L222 22 L244 62 L272 34 L265 96 H200Z" fill="#f0b233"/>
+<g transform="rotate(-6 200 140)"><ellipse cx="200" cy="190" rx="150" ry="9" fill="#5a0816"/>
+<path d="M112 128 L40 96 L52 112 L36 122 L52 136 L34 148 L52 160 L40 180 L112 152Z" fill="#17905f"/><path d="M288 128 L360 96 L348 112 L364 122 L348 136 L366 148 L348 160 L360 180 L288 152Z" fill="#0f6b45"/>
+<rect x="110" y="98" width="180" height="84" rx="14" fill="#17905f"/><path d="M110 146H290V168a14 14 0 0 1-14 14H124a14 14 0 0 1-14-14Z" fill="#0f6b45"/>
+<rect x="122" y="98" width="12" height="84" fill="#ffcf5c"/><rect x="266" y="98" width="12" height="84" fill="#ffcf5c"/>
+<circle cx="200" cy="140" r="33" fill="#fff"/><text x="200" y="157" text-anchor="middle" font-size="48" font-family="Lilita One,Arial Black,sans-serif" fill="#a5142b">?</text></g>
+<g fill="#fff"><circle cx="24" cy="84" r="4"/><circle cx="96" cy="60" r="5"/><circle cx="312" cy="76" r="5"/><circle cx="380" cy="70" r="4"/><circle cx="106" cy="216" r="4"/><circle cx="286" cy="212" r="5"/></g></svg>`;
+const V={
+start:()=>`${top("")}${cracker}<h1>Family Christmas quiz</h1><p>${N} rounds of ${Q} questions, the same on every phone. Answers and scores appear once everyone has locked in.</p>
+<label for="name"><b>Your name</b></label><input id="name" maxlength="20" autocomplete="off" value="${esc(S.name)}">${clash?`<p class="warn">${esc(S.name)} is already playing. If that is you, carry on. If not, change the name above.</p>`:""}${offline?`<p class="warn">No connection. Please try again.</p>`:""}
+<div class="stack"><button data-do="${clash?"claim":"begin"}">${clash?"Yes, that is me":"Join the quiz"}</button></div>`,
+lobby:()=>`${top("Joining")}<h1>Who is playing?</h1><p>Wait here until every name is on the list, then all press start.</p><div id="live"></div><div class="stack"><button data-do="ready" id="startb"></button></div>`,
+intro:()=>{const used=S.joker>=0&&S.joker<S.r;return `${top(esc(S.name))}<p>Round ${S.r+1} of ${N}</p><h1>${R[S.r][0]}</h1><p>${R[S.r][1]}.</p>
+${used?`<p>You played your joker on round ${S.joker+1}.</p>`:`<label class="joker" for="joker"><input type="checkbox" id="joker" ${S.joker===S.r?"checked":""}><span><b>Play my joker</b><br>Doubles your points for this round. You only get one.</span></label>`}
+<div class="stack"><button data-do="go">Start round ${S.r+1}</button></div>`},
+ask:()=>{const k=S.r+"-"+S.q,q=R[S.r][2][S.q];return `${top(`Round ${S.r+1}, question ${S.q+1} of ${Q}`)}<div class="bar"><i style="width:${(S.q+1)/Q*100}%"></i></div><h2>${q[0]}</h2>
+<div class="stack">${O[S.r][S.q].map((o,i)=>`<button class="opt" data-pick="${i}" aria-pressed="${S.a[k]===o}"><b>${L[i]}</b><span>${o}</span></button>`).join("")}</div>
+<div class="row"><button class="quiet" data-do="back" ${S.q?"":"disabled"}>Back</button><button data-do="next" ${S.a[k]?"":"disabled"}>${S.q<Q-1?"Next question":"Lock in my answers"}</button></div>`},
+wait:()=>`${top(`Round ${S.r+1}`)}<h1>Locked in</h1><p>The answers and scores appear by themselves as soon as everyone has locked in.</p><div id="live"></div>
+<div class="stack"><button class="quiet" data-do="reveal">${armed==="reveal"?"Yes, reveal without them":"Reveal without waiting"}</button></div>`,
+result:()=>`${top(`Round ${S.r+1}: ${R[S.r][0]}`)}<h1>${S.r<N-1?"Scores so far":"All rounds done"}</h1><div id="live"></div><p><b>You got ${raw(S.r)} out of ${Q}${S.joker===S.r?", doubled by your joker":""}.</b></p>
+<ol>${R[S.r][2].map((q,i)=>{const a=S.a[S.r+"-"+i],ok=a===q[1][0];return `<li><p><b>${q[0]}</b></p><p class="${ok?"ok":"no"}">${ok?"Correct: ":"Answer: "}${q[1][0]}</p>${ok?"":`<p>You said: ${esc(a)}</p>`}<p>${q[2]}</p></li>`}).join("")}</ol>
+<button data-do="nextround">${S.r<N-1?`On to round ${S.r+2}`:"See the final scores"}</button>`,
+end:()=>`${top("The end")}<h1>Final scores</h1><div id="live"></div><p>The winner chooses who washes up.</p><h2 style="margin-top:28px">Your rounds</h2>
+${R.map((r,i)=>`<div class="score"><span>${r[0]}${S.joker===i?" (joker)":""}</span><b>${pts(i)}</b></div>`).join("")}
+<h2 style="margin-top:32px">Need a tie-break?</h2><p>How tall is the Eiffel Tower in metres, including the aerials at the top? Closest wins.</p>
+${S.tieDone?`<div id="tieb"></div>`:`<label for="tie">Your guess in metres</label><input id="tie" type="number" inputmode="numeric" min="0" value="${esc(S.tie)}"><div class="stack"><button data-do="tie">Lock in my guess</button></div>`}
+<div class="stack"><button class="quiet" data-do="reset">${armed==="reset"?"Tap again to erase my answers":"Start again from the beginning"}</button></div>`
+};
+const sum=(p,n)=>p.pts.slice(0,n).reduce((a,b)=>a+b,0);
+const others=()=>P.filter(p=>!me(p.name));
+const everyone=()=>[{name:S.name,...mine()},...others()];
+const warn=()=>offline?`<p class="warn">Connection lost. Trying again, your answers are safe.</p>`:"";
+const names=f=>warn()+`<div class="board">${everyone().map(p=>`<div class="who${me(p.name)?" me":""}"><b>${esc(p.name)}</b><span>${f(p)}</span>${me(p.name)?"":`<button class="quiet" data-kick="${esc(p.name)}">${armed==="kick"+p.name?"Sure?":"Remove"}</button>`}</div>`).join("")}</div>`;
+const scores=n=>{const a=everyone().sort((x,y)=>sum(y,n)-sum(x,n)||x.name.localeCompare(y.name));return warn()+`<div class="board">${a.map(p=>{const t=sum(p,n),pos=a.findIndex(x=>sum(x,n)===t)+1;return `<div class="${me(p.name)?"me":""}"><b>${pos}</b><b>${esc(p.name)}</b><small>${p.done<n?"still answering":"+"+p.pts[n-1]+" this round"}</small><b>${t}</b></div>`}).join("")}</div>`};
+const tieAll=()=>everyone().every(p=>p.tie!=null);
+const tieBoard=()=>S.tieShow||tieAll()?`<p><b>The answer is 330 metres.</b></p><div class="board">${everyone().filter(p=>p.tie!=null).sort((x,y)=>Math.abs(330-x.tie)-Math.abs(330-y.tie)).map((p,i)=>`<div class="${me(p.name)?"me":""}"><b>${i+1}</b><b>${esc(p.name)}</b><small>${Math.abs(330-p.tie)} out</small><b>${p.tie}</b></div>`).join("")}</div>`:`<p>Your guess of ${esc(S.tie)} is in. Waiting for ${esc(everyone().filter(p=>p.tie==null).map(p=>p.name).join(", "))}.</p><button class="quiet" data-do="tieshow">Reveal without them</button>`;
+const LIVE={lobby:()=>names(()=>"Ready"),wait:()=>names(p=>p.done>S.r?"Locked in":"Still answering"),result:()=>scores(S.r+1),end:()=>scores(N)};
+const live=()=>{const b=document.getElementById("live"),t=document.getElementById("tieb"),g=document.getElementById("startb");if(b&&LIVE[S.view]){const h=LIVE[S.view]();if(b._h!==h){b.innerHTML=h;b._h=h}}if(t){const h=tieBoard();if(t._h!==h){t.innerHTML=h;t._h=h}}if(g)g.textContent=startText()};
+const startText=()=>{const n=everyone().length;return n===1?"Start on my own":`Start with these ${n} players`};
+const draw=()=>{document.documentElement.classList.toggle("big",S.big);app.innerHTML=(V[S.view]||V.start)();live()};
+const check=()=>{if(S.view==="wait"&&P.some(p=>me(p.name))&&everyone().every(p=>p.done>S.r)){go({view:"result"});return true}return false};
+const sync=async()=>{if(busy||S.view==="start"||document.hidden)return;busy=true;try{if(dirty){dirty=false;try{await api({action:"save",name:S.name,pub:mine(),state:S})}catch(e){dirty=true;throw e}}
+if(S.view!=="ask"&&S.view!=="intro"){const l=await api();if(Array.isArray(l))P=l;if(!P.some(p=>me(p.name)))dirty=true}offline=false}catch(e){offline=true}busy=false;if(!check())live()};
+const loop=async()=>{clearTimeout(timer);await sync();timer=setTimeout(loop,dirty?1200:S.view==="wait"||S.view==="lobby"?2500:5000)};
+const go=(o)=>{Object.assign(S,o);armed="";if(S.view!=="start")dirty=true;save();draw();scrollTo(0,0);loop()};
+const arm=k=>{if(armed===k)return true;armed=k;draw();return false};
+const D={
+big(){S.big=!S.big;save();draw()},
+async begin(){S.name=S.name.trim();if(!S.name){document.getElementById("name").focus();return}try{const x=await api({action:"join",name:S.name});offline=false;if(x.exists){clash=true;draw()}else go({view:"lobby",r:0})}catch(e){offline=true;draw()}},
+async claim(){try{const x=await api({action:"join",name:S.name,claim:true});clash=false;offline=false;if(x.state&&x.state.v===1)S={...fresh(),...x.state,big:S.big};go(S.view==="start"?{view:"lobby"}:{})}catch(e){offline=true;draw()}},
+ready(){go({view:"intro",r:0})},
+tieshow(){S.tieShow=true;save();live()},
+go(){go({view:"ask",q:0})},
+back(){go({q:Math.max(0,S.q-1)})},
+next(){if(S.a[S.r+"-"+S.q])go(S.q<Q-1?{q:S.q+1}:{view:"wait"})},
+reveal(){if(arm("reveal"))go({view:"result"})},
+nextround(){go(S.r<N-1?{r:S.r+1,q:0,view:"intro"}:{view:"end"})},
+tie(){if(S.tie!=="")go({tieDone:true})},
+reset(){if(arm("reset")){api({action:"remove",name:S.name}).catch(()=>{});P=[];dirty=false;const {name,big}=S;S=fresh();go({name,big})}}
+};
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+if(b.dataset.kick!==undefined){const n=b.dataset.kick;if(armed!=="kick"+n){armed="kick"+n;live()}else{armed="";P=P.filter(p=>p.name!==n);api({action:"remove",name:n}).catch(()=>{}).then(loop);live()}return}
+if(b.dataset.pick!==undefined){S.a[S.r+"-"+S.q]=O[S.r][S.q][+b.dataset.pick];save();draw();return}
+D[b.dataset.do]?.()});
+app.addEventListener("input",e=>{const t=e.target;if(t.id==="name"){S.name=t.value;if(clash){clash=false;const w=document.querySelector(".warn");if(w)w.remove();const b=document.querySelector("[data-do=claim]");if(b){b.dataset.do="begin";b.textContent="Join the quiz"}}}if(t.id==="tie")S.tie=t.value;if(t.id==="joker")S.joker=t.checked?S.r:-1;save()});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){S={...fresh(),...s};dirty=S.view!=="start"}}catch(e){}
+draw();loop();document.addEventListener("visibilitychange",()=>{if(!document.hidden)loop()});
+}
+</script>
+</body>
+</html>
